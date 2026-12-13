@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9a0623a146deb900da4d7368628dd159 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+</head>
+<body>
+    
+    
+<div style="position: fixed; bottom: 30px; left: 30px; z-index: 1000;
+            background-color: white; padding: 10px; border-radius: 5px;
+            border: 1px solid grey; font-size: 12px;">
+    <b>New Zealand Weather Stations</b><br>
+    <i class="fa fa-circle" style="color:steelblue"></i> Station<br>
+    <i class="fa fa-circle" style="color:red"></i>
+    Closest pair (50.5290 km)<br>
+    <small>Hover over a station to see its name.<br>
+    Click to see full details.</small>
+</div>
+    
+            <div class="folium-map" id="map_9a0623a146deb900da4d7368628dd159" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_9a0623a146deb900da4d7368628dd159 = L.map(
+                "map_9a0623a146deb900da4d7368628dd159",
+                {
+                    center: [-41.0, 174.0],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 5,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_8ab751aedaa1e040604d0bc165cc4dd5 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 20, "maxZoom": 20, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abcd", "tms": false}
+            );
+        
+    
+            tile_layer_8ab751aedaa1e040604d0bc165cc4dd5.addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+            var circle_marker_8c21e88741860563a62a9befff875270 = L.circleMarker(
+                [-46.417, 168.333],
+                {"bubblingMouseEvents": true, "color": "steelblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "steelblue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_08524c781d6026c7184c88eb87746e9f = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_7018be33d5e1791dead4f01119029d6c = $(`<div id="html_7018be33d5e1791dead4f01119029d6c" style="width: 100.0%; height: 100.0%;"><b>INVERCARGILL AIRPOR</b><br>ID: NZ000093844<br>Latitude: -46.4170<br>Longitude: 168.3330</div>`)[0];
+                popup_08524c781d6026c7184c88eb87746e9f.setContent(html_7018be33d5e1791dead4f01119029d6c);
+            
+        
+
+        circle_marker_8c21e88741860563a62a9befff875270.bindPopup(popup_08524c781d6026c7184c88eb87746e9f)
+        ;
+
+        
+    
+    
+            circle_marker_8c21e88741860563a62a9befff875270.bindTooltip(
+                `<div>
+                     <b>INVERCARGILL AIRPOR</b><br>ID: NZ000093844<br>Lat: -46.4170<br>Lon: 168.3330
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var circle_marker_965598a6521898cf1bd4e666ed6388b6 = L.circleMarker(
+                [-42.417, 173.7],
+                {"bubblingMouseEvents": true, "color": "steelblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "steelblue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_aaa71c3d861d54223986e0c579d48bcf = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_2157f3ac084f7902ced62009020d55cf = $(`<div id="html_2157f3ac084f7902ced62009020d55cf" style="width: 100.0%; height: 100.0%;"><b>KAIKOURA</b><br>ID: NZM00093678<br>Latitude: -42.4170<br>Longitude: 173.7000</div>`)[0];
+                popup_aaa71c3d861d54223986e0c579d48bcf.setContent(html_2157f3ac084f7902ced62009020d55cf);
+            
+        
+
+        circle_marker_965598a6521898cf1bd4e666ed6388b6.bindPopup(popup_aaa71c3d861d54223986e0c579d48bcf)
+        ;
+
+        
+    
+    
+            circle_marker_965598a6521898cf1bd4e666ed6388b6.bindTooltip(
+                `<div>
+                     <b>KAIKOURA</b><br>ID: NZM00093678<br>Lat: -42.4170<br>Lon: 173.7000
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var circle_marker_f349c7fa6d389e39852e404ae72f908d = L.circleMarker(
+                [-35.1, 173.267],
+                {"bubblingMouseEvents": true, "color": "steelblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "steelblue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_acdfb3b0acf5680f8adee2ca8ef438d7 = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_cbfe85128e52defac7ff681d7e77976f = $(`<div id="html_cbfe85128e52defac7ff681d7e77976f" style="width: 100.0%; height: 100.0%;"><b>KAITAIA</b><br>ID: NZ000093012<br>Latitude: -35.1000<br>Longitude: 173.2670</div>`)[0];
+                popup_acdfb3b0acf5680f8adee2ca8ef438d7.setContent(html_cbfe85128e52defac7ff681d7e77976f);
+            
+        
+
+        circle_marker_f349c7fa6d389e39852e404ae72f908d.bindPopup(popup_acdfb3b0acf5680f8adee2ca8ef438d7)
+        ;
+
+        
+    
+    
+            circle_marker_f349c7fa6d389e39852e404ae72f908d.bindTooltip(
+                `<div>
+                     <b>KAITAIA</b><br>ID: NZ000093012<br>Lat: -35.1000<br>Lon: 173.2670
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var circle_marker_be6b37defe42d9c057ced097b9baa81c = L.circleMarker(
+                [-38.65, 177.983],
+                {"bubblingMouseEvents": true, "color": "steelblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "steelblue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_0a26a167dc843ed50f93343300d7dbb8 = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_70383fa50561d4b86c44acce28a986c2 = $(`<div id="html_70383fa50561d4b86c44acce28a986c2" style="width: 100.0%; height: 100.0%;"><b>GISBORNE AERODROME</b><br>ID: NZ000093292<br>Latitude: -38.6500<br>Longitude: 177.9830</div>`)[0];
+                popup_0a26a167dc843ed50f93343300d7dbb8.setContent(html_70383fa50561d4b86c44acce28a986c2);
+            
+        
+
+        circle_marker_be6b37defe42d9c057ced097b9baa81c.bindPopup(popup_0a26a167dc843ed50f93343300d7dbb8)
+        ;
+
+        
+    
+    
+            circle_marker_be6b37defe42d9c057ced097b9baa81c.bindTooltip(
+                `<div>
+                     <b>GISBORNE AERODROME</b><br>ID: NZ000093292<br>Lat: -38.6500<br>Lon: 177.9830
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var circle_marker_02ad14cea313d429349805c002bd9ced = L.circleMarker(
+                [-44.517, 169.9],
+                {"bubblingMouseEvents": true, "color": "steelblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "steelblue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_db9a628c6c311a51a4c57758b4a2273b = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_e7369652952f965924f18ebdf50f9c5b = $(`<div id="html_e7369652952f965924f18ebdf50f9c5b" style="width: 100.0%; height: 100.0%;"><b>TARA HILLS</b><br>ID: NZ000937470<br>Latitude: -44.5170<br>Longitude: 169.9000</div>`)[0];
+                popup_db9a628c6c311a51a4c57758b4a2273b.setContent(html_e7369652952f965924f18ebdf50f9c5b);
+            
+        
+
+        circle_marker_02ad14cea313d429349805c002bd9ced.bindPopup(popup_db9a628c6c311a51a4c57758b4a2273b)
+        ;
+
+        
+    
+    
+            circle_marker_02ad14cea313d429349805c002bd9ced.bindTooltip(
+                `<div>
+                     <b>TARA HILLS</b><br>ID: NZ000937470<br>Lat: -44.5170<br>Lon: 169.9000
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var circle_marker_305a47ffab68766bb6804914d9c3824a = L.circleMarker(
+                [-43.95, -176.567],
+                {"bubblingMouseEvents": true, "color": "steelblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "steelblue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_4b39ebe2ae14948ad04b11886b571a92 = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_ddee456a06b1520e965c478c8eff1566 = $(`<div id="html_ddee456a06b1520e965c478c8eff1566" style="width: 100.0%; height: 100.0%;"><b>CHATHAM ISLANDS AWS</b><br>ID: NZ000939870<br>Latitude: -43.9500<br>Longitude: -176.5670</div>`)[0];
+                popup_4b39ebe2ae14948ad04b11886b571a92.setContent(html_ddee456a06b1520e965c478c8eff1566);
+            
+        
+
+        circle_marker_305a47ffab68766bb6804914d9c3824a.bindPopup(popup_4b39ebe2ae14948ad04b11886b571a92)
+        ;
+
+        
+    
+    
+            circle_marker_305a47ffab68766bb6804914d9c3824a.bindTooltip(
+                `<div>
+                     <b>CHATHAM ISLANDS AWS</b><br>ID: NZ000939870<br>Lat: -43.9500<br>Lon: -176.5670
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var circle_marker_8e4e2e29cb19df75f03afbbf6e60ac9f = L.circleMarker(
+                [-43.489, 172.532],
+                {"bubblingMouseEvents": true, "color": "steelblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "steelblue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_4d1b01a27340f721beb152eb9cb6ebe2 = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_df4bc71071014848b936b33237f9c41f = $(`<div id="html_df4bc71071014848b936b33237f9c41f" style="width: 100.0%; height: 100.0%;"><b>CHRISTCHURCH INTL</b><br>ID: NZM00093781<br>Latitude: -43.4890<br>Longitude: 172.5320</div>`)[0];
+                popup_4d1b01a27340f721beb152eb9cb6ebe2.setContent(html_df4bc71071014848b936b33237f9c41f);
+            
+        
+
+        circle_marker_8e4e2e29cb19df75f03afbbf6e60ac9f.bindPopup(popup_4d1b01a27340f721beb152eb9cb6ebe2)
+        ;
+
+        
+    
+    
+            circle_marker_8e4e2e29cb19df75f03afbbf6e60ac9f.bindTooltip(
+                `<div>
+                     <b>CHRISTCHURCH INTL</b><br>ID: NZM00093781<br>Lat: -43.4890<br>Lon: 172.5320
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var circle_marker_b4a1937ddedeceab3fc5f42d6a754ec9 = L.circleMarker(
+                [-37.0, 174.8],
+                {"bubblingMouseEvents": true, "color": "steelblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "steelblue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_7c40bb830db58429110f80ce033558d4 = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_6099ef00e1c6970196c157553ec668bb = $(`<div id="html_6099ef00e1c6970196c157553ec668bb" style="width: 100.0%; height: 100.0%;"><b>AUCKLAND AERO AWS</b><br>ID: NZM00093110<br>Latitude: -37.0000<br>Longitude: 174.8000</div>`)[0];
+                popup_7c40bb830db58429110f80ce033558d4.setContent(html_6099ef00e1c6970196c157553ec668bb);
+            
+        
+
+        circle_marker_b4a1937ddedeceab3fc5f42d6a754ec9.bindPopup(popup_7c40bb830db58429110f80ce033558d4)
+        ;
+
+        
+    
+    
+            circle_marker_b4a1937ddedeceab3fc5f42d6a754ec9.bindTooltip(
+                `<div>
+                     <b>AUCKLAND AERO AWS</b><br>ID: NZM00093110<br>Lat: -37.0000<br>Lon: 174.8000
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var circle_marker_2fecf4bdecfb6fb8398aefb2fc0e4605 = L.circleMarker(
+                [-40.9, 174.983],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_b32407633c3caae8160d2de3d5a8fbd6 = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_f7834fc354a3b4500e32cccfe0d9fde2 = $(`<div id="html_f7834fc354a3b4500e32cccfe0d9fde2" style="width: 100.0%; height: 100.0%;"><b>PARAPARAUMU AWS</b><br>ID: NZ000093417<br>Latitude: -40.9000<br>Longitude: 174.9830</div>`)[0];
+                popup_b32407633c3caae8160d2de3d5a8fbd6.setContent(html_f7834fc354a3b4500e32cccfe0d9fde2);
+            
+        
+
+        circle_marker_2fecf4bdecfb6fb8398aefb2fc0e4605.bindPopup(popup_b32407633c3caae8160d2de3d5a8fbd6)
+        ;
+
+        
+    
+    
+            circle_marker_2fecf4bdecfb6fb8398aefb2fc0e4605.bindTooltip(
+                `<div>
+                     <b>PARAPARAUMU AWS</b><br>ID: NZ000093417<br>Lat: -40.9000<br>Lon: 174.9830
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var circle_marker_ddf9a70c6357b6dbeb2930fa6129cb13 = L.circleMarker(
+                [-39.017, 174.183],
+                {"bubblingMouseEvents": true, "color": "steelblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "steelblue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_ab72e8e72d29585021a1e8e648ddbbee = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_864a26655e9889d65b0154c0d6a4140d = $(`<div id="html_864a26655e9889d65b0154c0d6a4140d" style="width: 100.0%; height: 100.0%;"><b>NEW PLYMOUTH AWS</b><br>ID: NZ000933090<br>Latitude: -39.0170<br>Longitude: 174.1830</div>`)[0];
+                popup_ab72e8e72d29585021a1e8e648ddbbee.setContent(html_864a26655e9889d65b0154c0d6a4140d);
+            
+        
+
+        circle_marker_ddf9a70c6357b6dbeb2930fa6129cb13.bindPopup(popup_ab72e8e72d29585021a1e8e648ddbbee)
+        ;
+
+        
+    
+    
+            circle_marker_ddf9a70c6357b6dbeb2930fa6129cb13.bindTooltip(
+                `<div>
+                     <b>NEW PLYMOUTH AWS</b><br>ID: NZ000933090<br>Lat: -39.0170<br>Lon: 174.1830
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var circle_marker_697a10b2e2eb7e3c2e2c0cd656e9d2d5 = L.circleMarker(
+                [-29.25, -177.917],
+                {"bubblingMouseEvents": true, "color": "steelblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "steelblue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_cff1c9559121956e57a367b5ba475b4b = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_70709d5903954a1f0372b4795e784ee8 = $(`<div id="html_70709d5903954a1f0372b4795e784ee8" style="width: 100.0%; height: 100.0%;"><b>RAOUL ISL/KERMADEC</b><br>ID: NZ000093994<br>Latitude: -29.2500<br>Longitude: -177.9170</div>`)[0];
+                popup_cff1c9559121956e57a367b5ba475b4b.setContent(html_70709d5903954a1f0372b4795e784ee8);
+            
+        
+
+        circle_marker_697a10b2e2eb7e3c2e2c0cd656e9d2d5.bindPopup(popup_cff1c9559121956e57a367b5ba475b4b)
+        ;
+
+        
+    
+    
+            circle_marker_697a10b2e2eb7e3c2e2c0cd656e9d2d5.bindTooltip(
+                `<div>
+                     <b>RAOUL ISL/KERMADEC</b><br>ID: NZ000093994<br>Lat: -29.2500<br>Lon: -177.9170
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var circle_marker_b86dceaf8404f6c01fdb4b06252e622c = L.circleMarker(
+                [-52.55, 169.167],
+                {"bubblingMouseEvents": true, "color": "steelblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "steelblue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_7de9eea2e3f9816992dfd10ff90a6066 = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_3190537d05b6c4c6f6510e34c5095882 = $(`<div id="html_3190537d05b6c4c6f6510e34c5095882" style="width: 100.0%; height: 100.0%;"><b>CAMPBELL ISLAND AWS</b><br>ID: NZ000939450<br>Latitude: -52.5500<br>Longitude: 169.1670</div>`)[0];
+                popup_7de9eea2e3f9816992dfd10ff90a6066.setContent(html_3190537d05b6c4c6f6510e34c5095882);
+            
+        
+
+        circle_marker_b86dceaf8404f6c01fdb4b06252e622c.bindPopup(popup_7de9eea2e3f9816992dfd10ff90a6066)
+        ;
+
+        
+    
+    
+            circle_marker_b86dceaf8404f6c01fdb4b06252e622c.bindTooltip(
+                `<div>
+                     <b>CAMPBELL ISLAND AWS</b><br>ID: NZ000939450<br>Lat: -52.5500<br>Lon: 169.1670
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var circle_marker_b44d1a567f8091d93f1c6134ba3a624f = L.circleMarker(
+                [-41.333, 174.8],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_cbbb951a1d604b284d9016de0234a37d = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_ebc86281913668be32c7f7d00f33229c = $(`<div id="html_ebc86281913668be32c7f7d00f33229c" style="width: 100.0%; height: 100.0%;"><b>WELLINGTON AERO AWS</b><br>ID: NZM00093439<br>Latitude: -41.3330<br>Longitude: 174.8000</div>`)[0];
+                popup_cbbb951a1d604b284d9016de0234a37d.setContent(html_ebc86281913668be32c7f7d00f33229c);
+            
+        
+
+        circle_marker_b44d1a567f8091d93f1c6134ba3a624f.bindPopup(popup_cbbb951a1d604b284d9016de0234a37d)
+        ;
+
+        
+    
+    
+            circle_marker_b44d1a567f8091d93f1c6134ba3a624f.bindTooltip(
+                `<div>
+                     <b>WELLINGTON AERO AWS</b><br>ID: NZM00093439<br>Lat: -41.3330<br>Lon: 174.8000
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var circle_marker_06a3cae97cfb93dccf031e4d85ed6a67 = L.circleMarker(
+                [-50.483, 166.3],
+                {"bubblingMouseEvents": true, "color": "steelblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "steelblue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_2159112ed1764bce094cdbc22c4c3e82 = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_97e2295946335811d1f2885a42ee3842 = $(`<div id="html_97e2295946335811d1f2885a42ee3842" style="width: 100.0%; height: 100.0%;"><b>ENDERBY ISLAND AWS</b><br>ID: NZM00093929<br>Latitude: -50.4830<br>Longitude: 166.3000</div>`)[0];
+                popup_2159112ed1764bce094cdbc22c4c3e82.setContent(html_97e2295946335811d1f2885a42ee3842);
+            
+        
+
+        circle_marker_06a3cae97cfb93dccf031e4d85ed6a67.bindPopup(popup_2159112ed1764bce094cdbc22c4c3e82)
+        ;
+
+        
+    
+    
+            circle_marker_06a3cae97cfb93dccf031e4d85ed6a67.bindTooltip(
+                `<div>
+                     <b>ENDERBY ISLAND AWS</b><br>ID: NZM00093929<br>Lat: -50.4830<br>Lon: 166.3000
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var circle_marker_6eceffd9dbf02482ccbab7e0108f371e = L.circleMarker(
+                [-42.717, 170.983],
+                {"bubblingMouseEvents": true, "color": "steelblue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "steelblue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+        var popup_f736227b40ea84e05d5ecd66a10d13ad = L.popup({"maxWidth": 200});
+
+        
+            
+                var html_1ff61f41ce5d479f2162b00f7f8fccf1 = $(`<div id="html_1ff61f41ce5d479f2162b00f7f8fccf1" style="width: 100.0%; height: 100.0%;"><b>HOKITIKA AERODROME</b><br>ID: NZ000936150<br>Latitude: -42.7170<br>Longitude: 170.9830</div>`)[0];
+                popup_f736227b40ea84e05d5ecd66a10d13ad.setContent(html_1ff61f41ce5d479f2162b00f7f8fccf1);
+            
+        
+
+        circle_marker_6eceffd9dbf02482ccbab7e0108f371e.bindPopup(popup_f736227b40ea84e05d5ecd66a10d13ad)
+        ;
+
+        
+    
+    
+            circle_marker_6eceffd9dbf02482ccbab7e0108f371e.bindTooltip(
+                `<div>
+                     <b>HOKITIKA AERODROME</b><br>ID: NZ000936150<br>Lat: -42.7170<br>Lon: 170.9830
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_1b022999393164bf8dc72137fac3865e = L.polyline(
+                [[-40.9, 174.983], [-41.333, 174.8]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_9a0623a146deb900da4d7368628dd159);
+        
+    
+            poly_line_1b022999393164bf8dc72137fac3865e.bindTooltip(
+                `<div>
+                     Closest pair: 50.5290 km
+                 </div>`,
+                {"sticky": true}
+            );
+        
+</script>
+</html>
