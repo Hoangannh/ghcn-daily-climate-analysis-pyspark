@@ -1,0 +1,12 @@
+# Developed on Python 3.8 with Spark 3.3 (Kubernetes cluster on Azure)
+pyspark==3.3.*
+findspark
+pandas
+numpy
+matplotlib
+plotly
+kaleido
+geopandas
+pycountry
+folium
+jupyterlab
